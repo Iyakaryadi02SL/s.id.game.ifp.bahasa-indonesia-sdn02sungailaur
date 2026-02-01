@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>IFP Mode Skor - Anak-Anak yang Mengubah Dunia</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6ff;
+            margin: 0;
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .soal {
+            background: #ffffff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        .pilihan label {
+            display: block;
+            padding: 8px;
+            margin: 5px 0;
+            background: #e8ecff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .pilihan input {
+            margin-right: 10px;
+        }
+        button {
+            font-size: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #4a63ff;
+            color: white;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+        #hasil {
+            text-align: center;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Mode Skor</h1>
+<h2>Kelas VI – Anak-Anak yang Mengubah Dunia</h2>
+
+<form id="quiz">
+
+<script>
+const soal = [
+ {q:"Siapakah aktivis muda yang memperjuangkan pendidikan anak perempuan?", a:["A. Malala Yousafzai","B. B.J. Habibie","C. R.A. Kartini","D. Nelson Mandela"], k:0},
+ {q:"Greta Thunberg dikenal karena perjuangannya di bidang …", a:["A. Pendidikan","B. Lingkungan","C. Kesehatan","D. Teknologi"], k:1},
+ {q:"Malala berasal dari negara …", a:["A. India","B. Pakistan","C. Indonesia","D. Malaysia"], k:1},
+ {q:"Anak-anak dapat mengubah dunia dengan cara …", a:["A. Bermain saja","B. Belajar dan berbuat baik","C. Bermalas-malasan","D. Bertengkar"], k:1},
+ {q:"Greta Thunberg memperjuangkan masalah …", a:["A. Sampah plastik","B. Perubahan iklim","C. Pendidikan","D. Kemiskinan"], k:1},
+ {q:"Sikap yang harus diteladani dari tokoh inspiratif adalah …", a:["A. Egois","B. Peduli","C. Pemarah","D. Malas"], k:1},
+ {q:"Anak yang berani menyampaikan pendapat disebut …", a:["A. Penakut","B. Percaya diri","C. Pemalas","D. Sombong"], k:1},
+ {q:"Pendidikan sangat penting bagi …", a:["A. Orang dewasa","B. Anak-anak","C. Semua orang","D. Guru saja"], k:2},
+ {q:"Contoh tindakan peduli lingkungan adalah …", a:["A. Membuang sampah sembarangan","B. Menanam pohon","C. Membakar sampah","D. Merusak alam"], k:1},
+ {q:"Anak dapat menginspirasi dunia dengan …", a:["A. Perilaku buruk","B. Tindakan positif","C. Kemalasan","D. Kemarahan"], k:1},
+
+ {q:"Tokoh anak dunia biasanya memiliki sikap …", a:["A. Pantang menyerah","B. Mudah menyerah","C. Malas belajar","D. Acuh"], k:0},
+ {q:"Belajar sungguh-sungguh merupakan bentuk …", a:["A. Tanggung jawab","B. Kenakalan","C. Kemalasan","D. Kesombongan"], k:0},
+ {q:"Peduli sesama dapat menciptakan …", a:["A. Permusuhan","B. Kedamaian","C. Keributan","D. Masalah"], k:1},
+ {q:"Anak hebat adalah anak yang …", a:["A. Rajin dan jujur","B. Sombong","C. Pemarah","D. Malas"], k:0},
+ {q:"Berani berpendapat harus dilakukan dengan …", a:["A. Kasar","B. Sopan","C. Marah","D. Terpaksa"], k:1},
+ {q:"Perubahan besar dapat dimulai dari …", a:["A. Orang kaya","B. Anak-anak","C. Pejabat","D. Orang dewasa"], k:1},
+ {q:"Tokoh inspiratif memberikan …", a:["A. Contoh buruk","B. Motivasi","C. Masalah","D. Ketakutan"], k:1},
+ {q:"Salah satu kewajiban siswa adalah …", a:["A. Bermain terus","B. Belajar","C. Membolos","D. Bertengkar"], k:1},
+ {q:"Menjaga lingkungan adalah tanggung jawab …", a:["A. Guru","B. Pemerintah","C. Semua orang","D. Anak saja"], k:2},
+ {q:"Anak yang mengubah dunia selalu melakukan hal yang …", a:["A. Negatif","B. Positif","C. Merugikan","D. Sia-sia"], k:1}
+];
+
+document.write(soal.map((s,i)=>`
+<div class="soal">
+<p><b>${i+1}. ${s.q}</b></p>
+<div class="pilihan">
+${s.a.map((p,j)=>`
+<label><input type="radio" name="s${i}" value="${j}"> ${p}</label>
+`).join("")}
+</div>
+</div>
+`).join(""));
+</script>
+
+<button type="button" onclick="nilai()">Lihat Skor</button>
+</form>
+
+<div id="hasil"></div>
+
+<footer>
+    Dibuat oleh <b>Karyadi</b><br>
+    SDN 02 Sungai Laur
+</footer>
+
+<script>
+function nilai(){
+    let skor = 0;
+    soal.forEach((s,i)=>{
+        const jwb = document.querySelector(`input[name=s${i}]:checked`);
+        if(jwb && parseInt(jwb.value) === s.k){
+            skor += 5;
+        }
+    });
+    document.getElementById("hasil").innerHTML =
+        "Skor Kamu : <b>" + skor + "</b> dari 100";
+}
+</script>
+
+</body>
+</html>
